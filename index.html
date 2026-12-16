@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="vendor/aos/aos.css" rel="stylesheet">
 
   <style>
     :root{
@@ -385,7 +385,11 @@
       font-size: clamp(26px, 3.5vw, 38px);
       font-style:italic;
     }
-    .timeline-header p {
+    .timeline-header .kicker::before {
+      content:''; flex:1; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(201,169,110,.4));
+    }
+    .timeline-header p:not(.kicker) {
       font-family:var(--serif);
       color:var(--muted);
       font-size:15px;
@@ -632,6 +636,15 @@
     .lightbox.open{ opacity:1; visibility:visible; }
     .lb-img{ max-width:100%; max-height: 85vh; object-fit: contain; border-radius:12px; }
 
+    /* CLOSING VIDEO */
+    .closing-video {
+      width:100%; max-width:304px; margin:40px auto 0;
+      aspect-ratio:304/540; border-radius:20px; overflow:hidden;
+      border:1px solid var(--line); box-shadow: var(--shadow);
+      background:var(--cream);
+    }
+    .closing-video video { width:100%; height:100%; object-fit:cover; display:block; }
+
     /* FOOTER */
     footer{
       text-align:center; padding:48px 8px 36px;
@@ -659,7 +672,7 @@
       .nav{ display:none; }
       /* Timeline mobile — single column, dot on left */
       .timeline { padding: 24px 16px 32px; }
-      .timeline::before { left: 20px; transform: none; }
+      .timeline::before { left: 38px; } /* centre of the dots: 16px padding + half of 44px column */
 
       .tl-item,
       .tl-item.left,
@@ -1079,6 +1092,12 @@
       </div>
     </section>
 
+    <!-- CLOSING VIDEO — silent, so it can autoplay alongside the music; tap to start if autoplay is blocked -->
+    <div class="closing-video" data-aos="fade-up">
+      <video src="vdo/twirl_images3.mp4" poster="vdo/twirl_poster.jpg" autoplay muted loop playsinline
+             aria-label="วิดีโอ May &amp; Boy เต้นรำใต้ต้นไม้" onclick="this.play()"></video>
+    </div>
+
     <footer>
       <div class="footer-names">May &amp; Boy</div>
       <div style="font-family:var(--serif);font-style:italic;color:var(--muted);font-size:14px;">
@@ -1112,15 +1131,20 @@
     </svg>
   </button>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="vendor/aos/aos.js"></script>
   <script>
-    AOS.init({ duration: 900, once: true, easing:'ease-out-cubic' });
+    if (window.AOS) {
+      AOS.init({ duration: 900, once: true, easing:'ease-out-cubic' });
+    } else {
+      // aos.css hides [data-aos] elements until the script runs; without it, show everything
+      document.querySelectorAll('[data-aos]').forEach(el => el.removeAttribute('data-aos'));
+    }
 
     function openInvitation() {
       document.getElementById('overlay').classList.add('hidden');
       const mainWrap = document.getElementById('mainWrap');
       mainWrap.classList.add('visible');
-      setTimeout(() => AOS.refresh(), 600);
+      if (window.AOS) setTimeout(() => AOS.refresh(), 600);
       // The tap on "Open Invitation" lets the browser allow audio playback
       if (audio.paused) playMusic();
     }
