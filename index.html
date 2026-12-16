@@ -1251,8 +1251,9 @@
   </div>
 
   <!-- MUSIC PLAYER — MP3 -->
+  <!-- Perfect-soft.mp3 is Perfect.mp3 turned down 9 dB: iPhones ignore audio.volume, so the level is set in the file -->
   <audio id="bgMusic" loop preload="auto">
-    <source src="Perfect.mp3" type="audio/mpeg">
+    <source src="Perfect-soft.mp3" type="audio/mpeg">
   </audio>
 
   <div id="musicLabel">♪ Perfect — Ed Sheeran</div>
@@ -1412,9 +1413,9 @@
       audio.play().then(() => {
         let v = 0;
         const fade = setInterval(() => {
-          v = Math.min(v + 0.04, 0.6);
+          v = Math.min(v + 0.04, 1);
           audio.volume = v;
-          if (v >= 0.6) clearInterval(fade);
+          if (v >= 1) clearInterval(fade);
         }, 80);
       }).catch(() => {
         label.textContent = '⚠ กดอีกครั้งเพื่อเล่น';
