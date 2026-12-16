@@ -513,29 +513,30 @@
 
     /* ===================== END TIMELINE ===================== */
 
-    .dress-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:20px;
-      margin-top:20px;
+    /* DRESS CODE */
+    .dress{
+      max-width:640px; margin:28px auto 0; padding:26px 16px 14px; text-align:center;
+      border-radius:18px; border:1px solid var(--line);
+      background:#FDF5F0; /* same colour as the paper in dress-women/men.jpg */
     }
-    .dress-card {
-      border-radius:16px;
-      border:1px solid var(--line);
-      overflow:hidden;
-      background:var(--cream);
+    .dress-kicker{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+    .dress h3{
+      margin:6px 0 4px; font-family:var(--display); font-style:italic; font-weight:400;
+      font-size:24px; color:var(--rose);
     }
-    .dress-img {
-      width:100%; aspect-ratio:3/4; object-fit:cover;
+    .dress p{ margin:0; font-size:14px; line-height:1.7; color:var(--muted); }
+    .swatches{ display:flex; justify-content:center; gap:12px; margin:18px 0 22px; }
+    .swatches i{
+      width:42px; height:42px; border-radius:50%;
+      border:2px solid #fff; box-shadow:0 2px 8px rgba(90,50,40,.14);
     }
-    .dress-label {
-      padding:14px 16px;
-      text-align:center;
-      font-family:var(--serif);
-      font-style:italic;
-      color:var(--muted);
-      font-size:14px;
+    .dress-looks{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .dress-looks button{
+      padding:0; border:0; background:none; cursor:pointer;
+      font-family:var(--sans); font-size:13px; color:var(--muted);
     }
+    .dress-looks img{ display:block; width:100%; height:auto; margin-bottom:4px; }
+    .dress .dress-hint{ margin-top:8px; font-size:12px; opacity:.75; }
 
     /* GALLERY — sets of 6 photos; each fills a 3x3 grid with one large photo */
     .mosaics{
@@ -805,7 +806,6 @@
       .section-inner { padding:24px 20px; }
       .timeline { padding:24px 16px 32px; }
       .timeline-header { padding:28px 20px 8px; }
-      .dress-grid { grid-template-columns:1fr; }
     }
 
     /* ===== MUSIC PLAYER ===== */
@@ -1012,15 +1012,16 @@
           เราซาบซึ้งในทุกช่วงเวลา และขอบคุณทุกท่านที่ร่วมเดินทางมากับเราเสมอมา
         </p>
 
-        <div style="margin-top:28px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px;">
-            <span style="width:6px;height:6px;border-radius:50%;background:var(--gold);"></span>
-            <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);">Dress Code</span>
-            <span style="font-family:var(--display);font-style:italic;font-size:16px;color:var(--muted);">Soft Neutrals</span>
+        <div class="dress">
+          <div class="dress-kicker">Dress Code</div>
+          <h3>Blush &amp; Earth Tones</h3>
+          <p>โทนชมพูอ่อน พีช เบจ และน้ำตาล</p>
+          <div class="swatches" aria-hidden="true"><i style="background:#FBD5C8"></i><i style="background:#F9CDB0"></i><i style="background:#DFA9A5"></i><i style="background:#DDBBA5"></i><i style="background:#C07A6D"></i></div>
+          <div class="dress-looks">
+            <button type="button"><img src="images/dress-women.jpg" width="780" height="705" alt="ตัวอย่างชุดสุภาพสตรี" loading="lazy">สุภาพสตรี</button>
+            <button type="button"><img src="images/dress-men.jpg" width="780" height="705" alt="ตัวอย่างชุดสุภาพบุรุษ" loading="lazy">สุภาพบุรุษ</button>
           </div>
-          <div style="width:55%;max-width:360px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:0 auto;">
-            <img src="images/them.png" alt="Dress Code" style="width:100%;height:auto;display:block;">
-          </div>
+          <p class="dress-hint">แตะที่รูปเพื่อขยาย</p>
         </div>
       </div>
     </section>
@@ -1308,8 +1309,8 @@
     setInterval(updateTimer, 1000);
     updateTimer();
 
-    // ===== GALLERY LIGHTBOX — swipe, arrows or keyboard =====
-    const photos  = [...document.querySelectorAll('.mosaic img')];
+    // ===== PHOTO VIEWER — swipe, arrows or keyboard =====
+    let   photos  = []; // the set being viewed: gallery or dress code
     const lb      = document.getElementById('lightbox');
     const lbImg   = document.getElementById('lbImg');
     const lbCount = document.getElementById('lbCount');
@@ -1322,10 +1323,14 @@
       lbCount.textContent = `${lbIndex + 1} / ${photos.length}`;
       new Image().src = photos[(lbIndex + 1) % photos.length].src; // have the next one ready
     }
-    photos.forEach((img, i) => img.parentElement.addEventListener('click', () => {
-      showPhoto(i);
-      lb.classList.add('open');
-    }));
+    for (const selector of ['.mosaic img', '.dress-looks img']) {
+      const set = [...document.querySelectorAll(selector)];
+      set.forEach((img, i) => img.parentElement.addEventListener('click', () => {
+        photos = set;
+        showPhoto(i);
+        lb.classList.add('open');
+      }));
+    }
     const closeLB = () => lb.classList.remove('open');
 
     let touchX = null, swiped = false;

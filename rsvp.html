@@ -138,7 +138,6 @@
     /* Choice chips (radio buttons) */
     .choices{ display:grid; gap:8px; }
     .choices.two{ grid-template-columns:1fr 1fr; }
-    .choices.three{ grid-template-columns:repeat(3, 1fr); }
     .choices.four{ grid-template-columns:repeat(4, 1fr); }
     .choice input{ position:absolute; opacity:0; pointer-events:none; }
     .choice span{
@@ -156,7 +155,7 @@
       color:#A0574D; font-weight:600;
     }
     .choice input:focus-visible + span{ box-shadow:0 0 0 3px rgba(200,133,122,.25); }
-    .other{ margin-top:8px; }
+    .note{ margin-top:12px; }
     .hint{ font-size:11px; color:#A89890; margin:6px 0 0; }
 
     .btn{
@@ -239,14 +238,14 @@
 
         <div class="field">
           <span class="q">ความสัมพันธ์ <span class="req">*</span></span>
-          <div class="choices three">
-            <label class="choice"><input type="radio" name="relation" value="ญาติฝั่ง May"><span>ญาติฝั่ง May</span></label>
-            <label class="choice"><input type="radio" name="relation" value="ญาติฝั่ง Boy"><span>ญาติฝั่ง Boy</span></label>
-            <label class="choice"><input type="radio" name="relation" value="other"><span>เพื่อน/อื่นๆ</span></label>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="relation" value="แขกเจ้าสาว"><span>แขกเจ้าสาว</span></label>
+            <label class="choice"><input type="radio" name="relation" value="แขกเจ้าบ่าว"><span>แขกเจ้าบ่าว</span></label>
           </div>
-          <div class="other" id="otherWrap" hidden>
-            <input type="text" id="relationOther" maxlength="120" placeholder="ระบุกลุ่มเพื่อน หรือความสัมพันธ์">
-            <p class="hint">เช่น เพื่อนเมย์มัธยม, เพื่อนบอยมัธยม, พี่ Henkel, พี่ CDG</p>
+          <div class="note" id="noteWrap" hidden>
+            <label for="relationNote">หมายเหตุ <span class="req">*</span></label>
+            <input type="text" id="relationNote" maxlength="100" placeholder="ระบุความสัมพันธ์หรือกลุ่มเพื่อน">
+            <p class="hint" id="noteHint"></p>
           </div>
         </div>
 
@@ -311,8 +310,13 @@
     const form       = document.getElementById('rsvpForm');
     const fullNameEl = document.getElementById('fullName');
     const nickEl     = document.getElementById('nickname');
-    const otherEl    = document.getElementById('relationOther');
-    const otherWrap  = document.getElementById('otherWrap');
+    const noteEl     = document.getElementById('relationNote');
+    const noteWrap   = document.getElementById('noteWrap');
+    const noteHint   = document.getElementById('noteHint');
+    const NOTE_HINTS = {
+      'แขกเจ้าสาว': 'เช่น ญาติฝั่งเมย์, เพื่อนเมย์มัธยม, พี่ Henkel',
+      'แขกเจ้าบ่าว': 'เช่น ญาติฝั่งบอย, เพื่อนบอยมัธยม, พี่ CDG'
+    };
     const guestsWrap = document.getElementById('guestsWrap');
     const msgEl      = document.getElementById('message');
     const hpEl       = document.getElementById('website');
@@ -323,13 +327,15 @@
 
     const picked = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
 
+    // Saved in one column, e.g. "แขกเจ้าสาว - เพื่อนเมย์มัธยม"; empty until both parts are filled in
     function relationValue() {
-      const r = picked('relation');
-      return r === 'other' ? otherEl.value.trim() : r;
+      const side = picked('relation'), note = noteEl.value.trim();
+      return side && note ? `${side} - ${note}` : '';
     }
 
     function refresh() {
-      otherWrap.hidden = picked('relation') !== 'other';
+      noteWrap.hidden = !picked('relation');
+      noteHint.textContent = NOTE_HINTS[picked('relation')] || '';
       guestsWrap.hidden = picked('attending') !== 'yes';
       const ok = fullNameEl.value.trim()
         && relationValue()
@@ -354,7 +360,7 @@
         fullName: fullNameEl.value.trim(),
         nickname: nickEl.value.trim(),
         relationChoice: picked('relation'),
-        relationOther: otherEl.value,
+        relationNote: noteEl.value,
         attending,
         guests: attending === 'yes' ? picked('guests') : '',
         message: msgEl.value.trim()
@@ -400,7 +406,7 @@
     function restore(a) {
       fullNameEl.value = a.fullName;
       nickEl.value = a.nickname;
-      otherEl.value = a.relationOther;
+      noteEl.value = a.relationNote;
       msgEl.value = a.message;
       for (const [name, value] of [['relation', a.relationChoice], ['attending', a.attending], ['guests', a.guests]]) {
         const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
