@@ -569,7 +569,7 @@
       display:block; height:100%; background:var(--rose); transform:scaleX(0); transform-origin:left;
     }
     .story-bars .done i{ transform:scaleX(1); }
-    .story-bars .now i{ animation:storyBar 5s linear forwards; }
+    .story-bars .now i{ animation:storyBar 3.5s linear forwards; }
     .story-scenes{ display:grid; }
     .scene{
       grid-area:1/1; margin:0; opacity:0; visibility:hidden;
@@ -594,18 +594,18 @@
 
     .scene g[class]{ transform-box:fill-box; transform-origin:center; }
     .scene.on .rise   { animation:stRise 1s ease-out both; }
-    .scene.on .from-l { animation:stFromL 1.8s ease-out both; }
-    .scene.on .from-r { animation:stFromR 1.8s ease-out both; }
-    .scene.on .walk-l { animation:stWalkL 5.6s linear both; }
-    .scene.on .walk-r { animation:stWalkR 5.6s linear both; }
+    .scene.on .from-l { animation:stFromL 1.3s ease-out both; }
+    .scene.on .from-r { animation:stFromR 1.3s ease-out both; }
+    .scene.on .walk-l { animation:stWalkL 4.1s linear both; }
+    .scene.on .walk-r { animation:stWalkR 4.1s linear both; }
     .scene.on .step   { animation:stStep .62s ease-in-out infinite alternate; }
     .scene.on .pop    { animation:stPop .6s cubic-bezier(.3,1.5,.6,1) both; }
     .scene.on .float  { animation:stFloat 2.8s ease-out infinite both; }
     .scene g.hand     { transform-box:view-box; transform-origin:146px 88px; }
     .scene.on .hand.m { animation:stSpin 1.6s linear infinite; }
     .scene.on .hand.h { animation:stSpin 9s linear infinite; }
-    .scene.on .d1{ animation-delay:.7s; } .scene.on .d2{ animation-delay:1.5s; }
-    .scene.on .d3{ animation-delay:2.2s; } .scene.on .d4{ animation-delay:2.9s; }
+    .scene.on .d1{ animation-delay:.5s; } .scene.on .d2{ animation-delay:1s; }
+    .scene.on .d3{ animation-delay:1.5s; } .scene.on .d4{ animation-delay:2s; }
     .story.paused *{ animation-play-state:paused !important; }
 
     @keyframes storyBar{ to{ transform:scaleX(1); } }
@@ -1192,23 +1192,23 @@
       </div>
       <div class="mosaics">
         <div class="mosaic" data-aos="fade-up">
-          <button type="button"><img src="images/gallery/lipe-1.jpg" alt="May &amp; Boy — หลีเปะ 1" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/lipe-2.jpg" alt="May &amp; Boy — หลีเปะ 2" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/lipe-3.jpg" alt="May &amp; Boy — หลีเปะ 3" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/lipe-4.jpg" alt="May &amp; Boy — หลีเปะ 4" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/lipe-5.jpg" alt="May &amp; Boy — หลีเปะ 5" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/lipe-6.jpg" alt="May &amp; Boy — หลีเปะ 6" loading="lazy"></button>
+          <button type="button"><img src="images/gallery/lipe-1.jpg" alt="May &amp; Boy — หลีเปะ 1" loading="lazy" style="object-position:50% 90%"></button>
+          <button type="button"><img src="images/gallery/lipe-2.jpg" alt="May &amp; Boy — หลีเปะ 2" loading="lazy" style="object-position:62% 50%"></button>
+          <button type="button"><img src="images/gallery/lipe-3.jpg" alt="May &amp; Boy — หลีเปะ 3" loading="lazy" style="object-position:57% 50%"></button>
+          <button type="button"><img src="images/gallery/lipe-4.jpg" alt="May &amp; Boy — หลีเปะ 4" loading="lazy" style="object-position:30% 50%"></button>
+          <button type="button"><img src="images/gallery/lipe-5.jpg" alt="May &amp; Boy — หลีเปะ 5" loading="lazy" style="object-position:50% 83%;scale:1.5"></button>
+          <button type="button"><img src="images/gallery/lipe-6.jpg" alt="May &amp; Boy — หลีเปะ 6" loading="lazy" style="object-position:50% 70%;scale:1.4"></button>
         </div>
         <div class="mosaic flip" data-aos="fade-up">
-          <button type="button"><img src="images/gallery/bangsaen-1.jpg" alt="May &amp; Boy — บางแสน 1" loading="lazy"></button>
-          <button type="button"><img src="images/gallery/bangsaen-2.jpg" alt="May &amp; Boy — บางแสน 2" loading="lazy"></button>
+          <button type="button"><img src="images/gallery/bangsaen-1.jpg" alt="May &amp; Boy — บางแสน 1" loading="lazy" style="object-position:70% 50%"></button>
+          <button type="button"><img src="images/gallery/bangsaen-2.jpg" alt="May &amp; Boy — บางแสน 2" loading="lazy" style="object-position:53% 50%"></button>
           <button type="button"><img src="images/gallery/bangsaen-3.jpg" alt="May &amp; Boy — บางแสน 3" loading="lazy"></button>
           <button type="button"><img src="images/gallery/bangsaen-4.jpg" alt="May &amp; Boy — บางแสน 4" loading="lazy"></button>
           <button type="button"><img src="images/gallery/bangsaen-5.jpg" alt="May &amp; Boy — บางแสน 5" loading="lazy"></button>
           <button type="button"><img src="images/gallery/bangsaen-6.jpg" alt="May &amp; Boy — บางแสน 6" loading="lazy"></button>
         </div>
         <div class="mosaic" data-aos="fade-up">
-          <button type="button"><img src="images/gallery/ben-1.jpg" alt="May &amp; Boy — สวนเบญ 1" loading="lazy"></button>
+          <button type="button"><img src="images/gallery/ben-1.jpg" alt="May &amp; Boy — สวนเบญ 1" loading="lazy" style="object-position:59% 50%"></button>
           <button type="button"><img src="images/gallery/ben-2.jpg" alt="May &amp; Boy — สวนเบญ 2" loading="lazy"></button>
           <button type="button"><img src="images/gallery/ben-3.jpg" alt="May &amp; Boy — สวนเบญ 3" loading="lazy"></button>
           <button type="button"><img src="images/gallery/ben-4.jpg" alt="May &amp; Boy — สวนเบญ 4" loading="lazy"></button>
