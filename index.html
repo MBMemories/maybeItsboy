@@ -35,18 +35,20 @@
       --rose-light:#F2D4CF;
       --rose-pale:#FBF0EE;
       --gold:#C9A96E;
+      --gold-text:#88652A; /* darker gold for small text; --gold is for lines and shapes */
       --gold-light:#F5EDD8;
       --cream:#FAF6F0;
       --shadow: 0 24px 64px rgba(90,50,40,.08);
       --radius:24px;
-      --serif: "Cormorant Garamond", serif;
-      --display: "Playfair Display", serif;
+      --serif: "Cormorant Garamond", "Anuphan", serif;
+      --display: "Playfair Display", "Anuphan", serif;
       --sans: "Anuphan", sans-serif;
     }
 
     *{box-sizing:border-box}
     html,body{height:100%; scroll-behavior:smooth;}
     body{
+      font-synthesis:weight; /* Thai has no italic here: keep it upright instead of slanting it */
       margin:0;
       font-family:var(--sans);
       color:var(--ink);
@@ -211,7 +213,7 @@
       display:flex; justify-content:space-between; align-items:center; padding:10px 0 0;
     }
     .badge{
-      font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+      font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-text);
       background: linear-gradient(135deg, var(--gold-light), rgba(249,241,224,.5));
       border:1px solid rgba(201,169,110,.25);
       padding:9px 16px; border-radius:999px;
@@ -245,13 +247,13 @@
     .hero-inner{
       display:grid; grid-template-columns: 1.15fr .85fr; gap:30px;
       padding:40px 40px 36px; align-items:center;
-      position:relative; z-index:1;
+      position:relative; z-index:1; text-align:center;
     }
 
     .hero-eyebrow {
-      font-size:11px; letter-spacing:.3em; text-transform:uppercase;
-      color:var(--gold); margin-bottom:14px;
-      display:flex; align-items:center; gap:10px;
+      font-size:12px; letter-spacing:.3em; text-transform:uppercase;
+      color:var(--gold-text); margin-bottom:14px;
+      display:flex; align-items:center; justify-content:center; gap:10px;
     }
     .hero-eyebrow::before, .hero-eyebrow::after {
       content:''; flex:1; height:1px; background: linear-gradient(90deg, transparent, var(--gold));
@@ -313,8 +315,8 @@
       letter-spacing:-.02em;
     }
     .cd-label {
-      font-size:9px;
-      letter-spacing:.2em;
+      font-size:11px;
+      letter-spacing:.08em;
       text-transform:uppercase;
       color:var(--muted);
       margin-top:5px;
@@ -355,8 +357,8 @@
     }
     .section-inner{ padding:32px 34px; position:relative; }
     .kicker{
-      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
-      color:var(--gold); margin:0 0 10px;
+      font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--gold-text); margin:0 0 10px;
       display:flex; align-items:center; gap:10px;
     }
     .kicker::after {
@@ -486,10 +488,10 @@
 
     .tl-tag {
       display:inline-block;
-      font-size:10px;
-      letter-spacing:.15em;
+      font-size:12px;
+      letter-spacing:.04em;
       text-transform:uppercase;
-      color:var(--gold);
+      color:var(--gold-text);
       background:var(--gold-light);
       border:1px solid rgba(201,169,110,.25);
       padding:4px 10px;
@@ -519,7 +521,7 @@
       border-radius:18px; border:1px solid var(--line);
       background:#FDF5F0; /* same colour as the paper in dress-women/men.jpg */
     }
-    .dress-kicker{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+    .dress-kicker{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-text); }
     .dress h3{
       margin:6px 0 4px; font-family:var(--display); font-style:italic; font-weight:400;
       font-size:24px; color:var(--rose);
@@ -665,12 +667,14 @@
       padding:32px 34px;
     }
     .rsvp-card {
-      text-align:center;
+      display:flex; flex-direction:column; text-align:center;
       padding:30px 20px;
       background:var(--cream);
       border-radius:18px;
       border:1px solid var(--line);
     }
+    /* both cards end on the same line: the icon takes up the spare height, the buttons sit at the bottom */
+    .rsvp-card > a { margin:auto; }
     .rsvp-icon {
       width:80px; height:auto;
       display:block; margin:16px auto;
@@ -694,7 +698,7 @@
     .btn.secondary {
       background:transparent;
       border:1px solid var(--gold);
-      color:var(--gold);
+      color:var(--gold-text);
     }
     .btn.secondary:hover { background:var(--gold-light); }
 
@@ -758,7 +762,8 @@
 
     /* RESPONSIVE */
     @media (max-width: 860px){
-      .hero-inner{ grid-template-columns: 1fr; }
+      .hero-inner{ grid-template-columns:1fr; gap:26px; padding:20px 20px 32px; }
+      .photo-card{ order:-1; } /* the couple first, then the details */
       .mosaics{ grid-template-columns:1fr; gap:6px; padding:10px 12px 14px; }
       .story{ margin:6px 12px 14px; }
       .nav{ display:none; }
@@ -944,13 +949,13 @@
               <rect x="34" y="5" width="6" height="16" rx="3" fill="#A06058"/>
               <rect x="120" y="5" width="6" height="16" rx="3" fill="#A06058"/>
               <!-- Day headers -->
-              <text x="17" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">S</text>
-              <text x="38" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">M</text>
-              <text x="59" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">T</text>
-              <text x="80" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">W</text>
-              <text x="101" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">T</text>
-              <text x="122" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">F</text>
-              <text x="143" y="68" font-family="sans-serif" font-size="9.5" fill="#C9A96E" text-anchor="middle">S</text>
+              <text x="17" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">S</text>
+              <text x="38" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">M</text>
+              <text x="59" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">T</text>
+              <text x="80" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">W</text>
+              <text x="101" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">T</text>
+              <text x="122" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">F</text>
+              <text x="143" y="68" font-family="sans-serif" font-size="9.5" fill="#88652A" text-anchor="middle">S</text>
               <line x1="8" y1="73" x2="152" y2="73" stroke="#F0E4DE" stroke-width=".8"/>
               <!-- Week 1 -->
               <text x="122" y="87" font-family="sans-serif" font-size="10" fill="#7A6860" text-anchor="middle">1</text>
@@ -997,7 +1002,7 @@
 
         </div>
         <div class="photo-card">
-          <img src="images/00_wedding.jpg" alt="May & Boy">
+          <img src="images/00_wedding-web.jpg" alt="May & Boy">
         </div>
       </div>
     </header>
@@ -1113,7 +1118,7 @@
     <!-- RSVP + GIFT -->
     <section id="rsvp" data-aos="fade-up">
       <div class="section-inner" style="padding-bottom:10px;">
-        <p class="kicker">RSVP & Gift</p>
+        <p class="kicker">RSVP &amp; Gift</p>
         <h2>Join &amp; Celebrate With Us</h2>
       </div>
       <div class="rsvp-grid">
@@ -1132,12 +1137,11 @@
               <line x1="28" y1="59" x2="44" y2="59" stroke="#E3B8AD" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </a>
-          <a class="btn primary" href="rsvp.html">ตอบรับเข้าร่วมงาน</a>
+          <div><a class="btn primary" href="rsvp.html">ตอบรับเข้าร่วมงาน</a></div>
         </div>
 
         <div class="rsvp-card" data-aos="fade-up" data-aos-delay="100">
-          <p class="kicker">Wishes</p>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 6px;">สำหรับท่านที่ไม่สะดวกมาร่วมงาน</p>
+          <p class="kicker">Wishes &amp; Gift</p>
           <div style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--muted);">ส่งความรักและคำอวยพรให้เรา</div>
           <p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7;">ทุกความยินดีของท่านมีความหมายกับเราเสมอ 🤍</p>
           <a href="wishes.html" aria-label="ส่งคำอวยพร">
@@ -1147,7 +1151,8 @@
               <path d="M40 40 C40 40 30 33 30 27.5 C30 24 33 22 35.5 22 C37.5 22 39 23.2 40 25 C41 23.2 42.5 22 44.5 22 C47 22 50 24 50 27.5 C50 33 40 40 40 40 Z" fill="#C8857A" transform="translate(0 -12)"/>
             </svg>
           </a>
-          <a class="btn primary" href="wishes.html">ส่งคำอวยพร</a>
+          <div><a class="btn primary" href="wishes.html">ส่งคำอวยพร</a></div>
+          <div><a class="btn secondary" href="wishes.html#gift">ร่วมแสดงความยินดี (QR)</a></div>
         </div>
       </div>
     </section>

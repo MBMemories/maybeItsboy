@@ -28,17 +28,19 @@
       --rose-light:#F2D4CF;
       --rose-pale:#FBF0EE;
       --gold:#C9A96E;
+      --gold-text:#88652A; /* darker gold for small text; --gold is for lines and shapes */
       --gold-light:#F5EDD8;
       --cream:#FAF6F0;
       --shadow: 0 24px 64px rgba(90,50,40,.10);
-      --serif: "Cormorant Garamond", serif;
-      --display: "Playfair Display", serif;
+      --serif: "Cormorant Garamond", "Anuphan", serif;
+      --display: "Playfair Display", "Anuphan", serif;
       --sans: "Anuphan", sans-serif;
     }
 
     *{box-sizing:border-box}
     html,body{min-height:100%;}
     body{
+      font-synthesis:weight; /* Thai has no italic here: keep it upright instead of slanting it */
       margin:0;
       font-family:var(--sans);
       color:var(--ink);
@@ -105,8 +107,8 @@
       margin-bottom:18px;
     }
     .kicker{
-      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
-      color:var(--gold); margin:0 0 14px;
+      font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--gold-text); margin:0 0 14px;
       display:flex; align-items:center; gap:10px;
     }
     .kicker::after{
@@ -167,6 +169,8 @@
       border-radius:14px; border:1px solid var(--line);
       margin:16px auto 6px; display:block;
     }
+    .qr-name{ font-size:14px; color:var(--muted); margin:0 0 4px; }
+    .qr-name b{ color:var(--ink); font-weight:600; }
     .qr-hint{ font-size:11px; color:#A89890; margin:0; }
 
     .foot{
@@ -232,11 +236,12 @@
     </section>
 
     <!-- QR -->
-    <section class="card qr">
+    <section class="card qr" id="gift">
       <p class="kicker">With Love</p>
       <p class="qr-title">ร่วมแสดงความยินดี</p>
       <p class="qr-text">ทุกความยินดีของท่านมีความหมายกับเราเสมอ 🤍</p>
       <img src="images/qrcode.jpg" alt="QR Code สำหรับร่วมแสดงความยินดี">
+      <p class="qr-name">ชื่อบัญชี <b>ธิติมา กันหาทอง</b></p>
       <p class="qr-hint">กดค้างที่รูปเพื่อบันทึก QR</p>
     </section>
 

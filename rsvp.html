@@ -28,17 +28,19 @@
       --rose-light:#F2D4CF;
       --rose-pale:#FBF0EE;
       --gold:#C9A96E;
+      --gold-text:#88652A; /* darker gold for small text; --gold is for lines and shapes */
       --gold-light:#F5EDD8;
       --cream:#FAF6F0;
       --shadow: 0 24px 64px rgba(90,50,40,.10);
-      --serif: "Cormorant Garamond", serif;
-      --display: "Playfair Display", serif;
+      --serif: "Cormorant Garamond", "Anuphan", serif;
+      --display: "Playfair Display", "Anuphan", serif;
       --sans: "Anuphan", sans-serif;
     }
 
     *{box-sizing:border-box}
     html,body{min-height:100%;}
     body{
+      font-synthesis:weight; /* Thai has no italic here: keep it upright instead of slanting it */
       margin:0;
       font-family:var(--sans);
       color:var(--ink);
@@ -105,8 +107,8 @@
       margin-bottom:18px;
     }
     .kicker{
-      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
-      color:var(--gold); margin:0 0 14px;
+      font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--gold-text); margin:0 0 14px;
       display:flex; align-items:center; gap:10px;
     }
     .kicker::after{
