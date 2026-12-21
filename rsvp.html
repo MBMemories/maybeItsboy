@@ -88,9 +88,9 @@
       background:var(--rose-light);
       border:3px solid #fff;
       box-shadow:0 10px 30px rgba(90,50,40,.18);
-      display:flex; align-items:center; justify-content:center;
-      font-family:var(--serif); font-size:34px; color:#A9776D;
+      overflow:hidden;
     }
+    .monogram img{ display:block; width:100%; height:100%; object-fit:cover; }
     .names{
       font-family:var(--display); font-weight:500;
       font-size:30px; margin:0;
@@ -213,7 +213,7 @@
     <a class="back" href="index.html" id="backLink">← กลับไปหน้าการ์ด</a>
 
     <header class="head">
-      <div class="monogram">M&amp;B</div>
+      <div class="monogram"><img src="images/logomb.jpg" alt="M&amp;B" width="98" height="98"></div>
       <h1 class="names">May &amp; Boy</h1>
       <p class="sub">แบบตอบรับเข้าร่วมงาน</p>
     </header>
