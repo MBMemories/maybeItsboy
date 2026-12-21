@@ -67,7 +67,7 @@
       justify-content: center;
       align-items: center;
       z-index: 10000;
-      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+      transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.9s ease;
       text-align: center;
       color: #4A3328;
       overflow: hidden;
@@ -159,7 +159,14 @@
       letter-spacing:.3em;
       color: #7A5444;
       text-transform:uppercase;
-      margin-bottom:40px;
+      margin-bottom:14px;
+    }
+    .overlay-tag {
+      font-family:var(--display);
+      font-size:18px;
+      color:#7A5A24;
+      letter-spacing:.03em;
+      margin-bottom:36px;
     }
 
     .open-btn {
@@ -194,9 +201,45 @@
     }
 
     #overlay.hidden {
-      transform: translateY(-100%);
+      transform: translateY(100%); /* the envelope drops away, leaving the card */
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* ENVELOPE — a top flap whose point sits under the M&B seal, and a bottom pocket.
+       Opening: the seal and text fade, the flap folds up, then the envelope drops away. */
+    #overlay { perspective: 1400px; }
+    #overlay .rose { z-index: 2; }
+    .env-flap, .env-pocket {
+      position:absolute; left:0; right:0; z-index:1; pointer-events:none;
+    }
+    .env-flap {
+      top:0; height: var(--tip, 38%);
+      transform-origin: 50% 0;
+      filter: drop-shadow(0 6px 10px rgba(170,105,85,.20));
+      transition: transform .8s cubic-bezier(.55,0,.3,1) .3s;
+    }
+    .env-pocket {
+      bottom:0; height:50%;
+      filter: drop-shadow(0 -4px 8px rgba(170,105,85,.12));
+    }
+    .env-flap::before, .env-pocket::before {
+      content:''; position:absolute; inset:0;
+    }
+    .env-flap::before {
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #FFF7F2 0%, #FBE5D9 100%);
+    }
+    .env-pocket::before {
+      clip-path: polygon(0 100%, 0 30%, 50% 0, 100% 30%, 100% 100%);
+      background: linear-gradient(0deg, #F2CFBC 0%, #F7DDCF 100%);
+    }
+    .overlay-content { transition: opacity .35s ease, transform .35s ease; }
+    #overlay.opening .overlay-content { opacity:0; transform: scale(.96); }
+    #overlay.opening .rose { animation:none; opacity:0; transition: opacity .3s; }
+    #overlay.opening .env-flap { transform: rotateX(180deg); }
+    @media (prefers-reduced-motion: reduce){
+      .env-flap, .overlay-content { transition:none; }
     }
 
     /* --- MAIN WRAP --- */
@@ -896,6 +939,8 @@
 
   <!-- OVERLAY -->
   <div id="overlay">
+    <div class="env-flap" aria-hidden="true"></div>
+    <div class="env-pocket" aria-hidden="true"></div>
     <div class="rose" style="top:6%;left:5%;--sz:34px;--dur:8s;--delay:0s;--op:.30;">🌹</div>
     <div class="rose" style="top:8%;right:8%;--sz:26px;--dur:10s;--delay:1.2s;--op:.25;">🌸</div>
     <div class="rose" style="top:22%;left:2%;--sz:20px;--dur:9s;--delay:2s;--op:.22;">🌷</div>
@@ -912,6 +957,7 @@
       <h1 class="overlay-title">Wedding Invitation</h1>
       <div class="overlay-names">May & Boy</div>
       <div class="overlay-date">23 · October · 2027</div>
+      <div class="overlay-tag">#MayBeItsBoy</div>
       <button class="open-btn" onclick="openInvitation()">Open Invitation<span class="open-hint">(คลิกเพื่อเปิด)</span></button>
     </div>
   </div>
@@ -1293,13 +1339,28 @@
       document.querySelectorAll('[data-aos]').forEach(el => el.removeAttribute('data-aos'));
     }
 
+    // Put the point of the envelope flap right under the M&B seal
+    function placeFlap() {
+      const ov = document.getElementById('overlay');
+      const seal = ov.querySelector('.overlay-monogram').getBoundingClientRect();
+      ov.style.setProperty('--tip', Math.round(seal.top + seal.height / 2) + 'px');
+    }
+    placeFlap();
+    window.addEventListener('resize', placeFlap);
+    if (document.fonts) document.fonts.ready.then(placeFlap);
+
     function openInvitation() {
-      document.getElementById('overlay').classList.add('hidden');
-      const mainWrap = document.getElementById('mainWrap');
-      mainWrap.classList.add('visible');
-      if (window.AOS) setTimeout(() => AOS.refresh(), 600);
+      const ov = document.getElementById('overlay');
+      if (ov.classList.contains('opening')) return;
       // The tap on "Open Invitation" lets the browser allow audio playback
       if (audio.paused) playMusic();
+      ov.classList.add('opening'); // seal fades, flap folds up
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => {
+        ov.classList.add('hidden'); // then the envelope drops away
+        document.getElementById('mainWrap').classList.add('visible');
+        if (window.AOS) setTimeout(() => AOS.refresh(), 600);
+      }, reduce ? 0 : 1000);
     }
 
     // Countdown
